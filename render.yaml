@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: bowling-relay
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev --ignore-scripts
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.3
+
